@@ -128,7 +128,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   transform:translate(calc(var(--ox,0) * var(--c,0) * 600px),calc(var(--oy,0) * var(--c,0) * 520px))
             rotate(calc(var(--rot,0) * var(--c,0) * 1deg)) scale(calc(1 + var(--c,0) * .75));
   will-change:transform}
-.shard polygon{stroke:rgba(255,255,255,.85);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.shard polygon{stroke:rgba(255,255,255,.72);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.slab-sheen{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:max(0,calc((1 - var(--cleave,0) * 2.2) * .55));
+  background:
+    linear-gradient(114deg,transparent 16%,rgba(255,255,255,.55) 32%,rgba(255,255,255,0) 42%,transparent 45%,rgba(255,255,255,.7) 56%,rgba(255,255,255,0) 69%),
+    radial-gradient(62% 56% at 78% 12%,rgba(255,255,255,.5),transparent 62%)}
 .slab-cuts{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;
   opacity:max(0,calc(1 - var(--cleave,0) * 2.2))}
 .slab-ink{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;
@@ -267,6 +271,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .contact-grid{grid-template-columns:1fr}
   .social-list{grid-template-rows:none}
   .hero{height:215svh}
+  .slab-ink path{stroke-width:1.35}
+  .slab-ink path + path{display:none}
   .slab-wrap{width:92vw;height:min(78svh,660px)}
   .slab-content{padding:20px 18px}
 }
