@@ -11,7 +11,7 @@
 <meta property="og:title" content="APEX INT.">
 <meta property="og:description" content="برای ارتباط، یک لمس کافی است.">
 <meta property="og:locale" content="fa_IR">
-<meta property="og:url" content="https://poyanshz.github.io/APEX-INT/">
+<meta property="og:url" content="https://poyanshz.github.io/APEX-INT-NEW/">
 <meta property="og:image" content="assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,6 +31,7 @@
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
   <symbol id="i-nfc" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9.5h4"/><path d="M6 14.5h7"/><path d="M16.2 9.2a4.6 4.6 0 0 1 0 5.6"/><path d="M18.8 7.4a7.6 7.6 0 0 1 0 9.2"/></symbol>
   <symbol id="i-ads" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14 4-4 16"/></symbol>
@@ -62,12 +63,12 @@
     </svg>
     <span class="blob blob-a"></span>
     <span class="blob blob-b"></span>
-    <span class="blob blob-c"></span>
   </div>
   <span class="bg-veil"></span>
 </div>
 
 <header class="site-head" id="siteHead">
+  <span class="progress" id="pageProgress" aria-hidden="true"></span>
   <div class="head-inner">
     <a class="brand" href="#home" aria-label="APEX INT.">
       <span class="brand-logo"><img src="assets/logo.png" alt="APEX INT." width="1400" height="753"></span>
@@ -78,11 +79,10 @@
       <a href="#home">خانه</a>
       <a href="#services">خدمات</a>
       <a href="#contact">ارتباط</a>
-      <a href="https://instagram.com/apexint.shz" target="_blank" rel="noopener">اینستاگرام</a>
     </nav>
 
     <div class="head-cta">
-      <a class="btn btn-solid btn-sm" href="https://wa.me/989363141024" target="_blank" rel="noopener">
+      <a class="btn btn-ink btn-sm" href="https://wa.me/989363141024" target="_blank" rel="noopener">
         <svg class="ic ic-fill"><use href="#i-wa"/></svg>واتساپ
       </a>
       <button class="burger" id="burger" type="button" aria-label="منو" aria-expanded="false" aria-controls="nav">
@@ -93,145 +93,233 @@
 </header>
 
 <main>
-  <section class="hero container" id="home">
-    <div class="hero-copy">
-      <p class="eyebrow"><svg class="ic"><use href="#i-pin"/></svg>مجتمع خلیج فارس</p>
-      <h1 class="display">APEX INT.</h1>
-      <p class="hero-tag">برای ارتباط، یک لمس کافی است.</p>
-
-      <div class="hero-cta">
-        <a class="btn btn-solid btn-lg" href="https://wa.me/989363141024" target="_blank" rel="noopener">
-          <svg class="ic ic-fill"><use href="#i-wa"/></svg>واتساپ
-        </a>
-        <a class="btn btn-glass btn-lg" href="tel:+989363141024">
-          <svg class="ic"><use href="#i-phone"/></svg>تماس
-        </a>
-        <a class="btn btn-glass btn-lg btn-discount" href="https://t.me/sadravpbot" target="_blank" rel="noopener">
-          <svg class="ic ic-fill"><use href="#i-tg"/></svg>تخفیف
-        </a>
+  <!-- ============ HERO : cut slab ============ -->
+  <section class="hero" id="home">
+    <div class="hero-stage">
+      <div class="hero-after" aria-hidden="true">
+        <span class="ch-no">فصل ۰۱</span>
+        <strong>خدمات</strong>
+        <span class="line"></span>
       </div>
 
-      <ul class="hero-meta">
-        <li><svg class="ic"><use href="#i-phone"/></svg><a href="tel:+989363141024" dir="ltr">۰۹۳۶ ۳۱۴ ۱۰۲۴</a></li>
-        <li><svg class="ic"><use href="#i-pin"/></svg>مجتمع خلیج فارس</li>
-      </ul>
-    </div>
+      <div class="slab-wrap" id="slabWrap">
+        <div class="slab" id="slab">
+          <svg class="slab-glass" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".55" stop-color="#e9e9e9"/>
+                <stop offset="1" stop-color="#fbfbfb"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f4f4f4"/>
+                <stop offset=".6" stop-color="#dcdcdc"/>
+                <stop offset="1" stop-color="#f7f7f7"/>
+              </linearGradient>
+              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".5" stop-color="#efefef"/>
+                <stop offset="1" stop-color="#d9d9d9"/>
+              </linearGradient>
+              <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbfbfb"/>
+                <stop offset=".5" stop-color="#e4e4e4"/>
+                <stop offset="1" stop-color="#f4f4f4"/>
+              </linearGradient>
+            </defs>
+            <g class="shard">
+              <polygon points="0,0 27,0 34,28 0,36" fill="url(#g1)"/>
+            </g>
+            <g class="shard">
+              <polygon points="27,0 68,0 62,24 34,28" fill="url(#g2)"/>
+            </g>
+            <g class="shard">
+              <polygon points="68,0 100,0 100,48 81,41 62,24" fill="url(#g1)"/>
+            </g>
+            <g class="shard">
+              <polygon points="0,36 34,28 26,57 0,78" fill="url(#g3)"/>
+            </g>
+            <g class="shard">
+              <polygon points="34,28 62,24 51,61 26,57" fill="url(#g4)"/>
+            </g>
+            <g class="shard">
+              <polygon points="62,24 81,41 72,69 51,61" fill="url(#g2)"/>
+            </g>
+            <g class="shard">
+              <polygon points="0,78 26,57 51,61 44,100 0,100" fill="url(#g1)"/>
+            </g>
+            <g class="shard">
+              <polygon points="44,100 51,61 72,69 81,41 100,48 100,100" fill="url(#g3)"/>
+            </g>
+          </svg>
 
-    <div class="hero-visual" aria-hidden="true">
-      <span class="ring ring-1"></span>
-      <span class="ring ring-2"></span>
-      <span class="ring ring-3"></span>
-      <div class="logo-stage">
-        <img src="assets/logo.png" alt="" width="1400" height="753">
+          <svg class="slab-cuts" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M27 0 L34 28 L62 24 L81 41 L100 48
+                     M34 28 L26 57 L0 78
+                     M62 24 L51 61 L26 57
+                     M81 41 L72 69 L51 61
+                     M44 100 L51 61
+                     M0 36 L34 28"
+                  fill="none" stroke="#050505" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+          </svg>
+
+          <div class="slab-content" id="slabContent">
+            <div class="sc-top">
+              <img class="sc-logo" src="assets/logo.png" alt="APEX INT." width="1400" height="753">
+              <span class="sc-kicker">کارت ویزیت NFC · تبلیغات دیجیتال · ساخت سایت</span>
+            </div>
+
+            <div class="sc-mid">
+              <h1 class="display">APEX INT.</h1>
+              <p class="hero-tag">برای ارتباط، یک لمس کافی است.</p>
+              <div class="hero-cta">
+                <a class="btn btn-lg btn-ink" href="https://wa.me/989363141024" target="_blank" rel="noopener">
+                  <svg class="ic ic-fill"><use href="#i-wa"/></svg>واتساپ
+                </a>
+                <a class="btn btn-lg btn-line" href="tel:+989363141024">
+                  <svg class="ic"><use href="#i-phone"/></svg>تماس
+                </a>
+                <a class="btn btn-lg btn-line" href="https://t.me/sadravpbot" target="_blank" rel="noopener">
+                  <svg class="ic ic-fill"><use href="#i-tg"/></svg>تخفیف
+                </a>
+              </div>
+            </div>
+
+            <div class="sc-bot">
+              <ul class="sc-meta">
+                <li><svg class="ic"><use href="#i-phone"/></svg><a href="tel:+989363141024" dir="ltr">۰۹۳۶ ۳۱۴ ۱۰۲۴</a></li>
+                <li><svg class="ic"><use href="#i-pin"/></svg>مجتمع خلیج فارس</li>
+              </ul>
+              <span class="sc-copy">© APEX INT.</span>
+            </div>
+          </div>
+
+          <svg class="slab-ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M27 0 L34 28 L62 24 L81 41 L100 48
+                     M34 28 L26 57 L0 78
+                     M62 24 L51 61 L26 57
+                     M81 41 L72 69 L51 61
+                     M44 100 L51 61
+                     M0 36 L34 28"
+                  fill="none" stroke="#050505" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>کارت ویزیت NFC</span><i>✦</i>
-      <span>ساخت تبلیغات دیجیتال</span><i>✦</i>
-      <span>ساخت سایت</span><i>✦</i>
-      <span>خرید اکانت‌های هوش مصنوعی</span><i>✦</i>
-      <span>ویزاکارت و غیره</span><i>✦</i>
-      <span>کارت ویزیت NFC</span><i>✦</i>
-      <span>ساخت تبلیغات دیجیتال</span><i>✦</i>
-      <span>ساخت سایت</span><i>✦</i>
-      <span>خرید اکانت‌های هوش مصنوعی</span><i>✦</i>
-      <span>ویزاکارت و غیره</span><i>✦</i>
-    </div>
-  </div>
-
-  <section class="section container" id="services">
-    <div class="sec-head reveal">
-      <div>
-        <span class="kicker kicker-en" dir="ltr">APEX INT.</span>
-        <h2>خدمات</h2>
+  <!-- ============ CHAPTER 01 : services ============ -->
+  <section class="chapter section" id="services">
+    <div class="container">
+      <div class="ch-head reveal">
+        <div class="ch-title">
+          <span class="ch-label">فصل ۰۱ <i>/</i> خدمات</span>
+          <h2>خدمات</h2>
+        </div>
+        <span class="ch-count">۰۱ — ۰۵</span>
       </div>
-      <span class="count">۰۱ — ۰۵</span>
-    </div>
 
-    <ul class="svc-grid">
-      <li class="svc-card reveal">
-        <span class="svc-no">۰۱</span>
-        <span class="svc-ic"><svg class="ic"><use href="#i-nfc"/></svg></span>
-        <h3>کارت ویزیت NFC</h3>
-      </li>
-      <li class="svc-card reveal">
-        <span class="svc-no">۰۲</span>
-        <span class="svc-ic"><svg class="ic"><use href="#i-ads"/></svg></span>
-        <h3>ساخت تبلیغات دیجیتال</h3>
-      </li>
-      <li class="svc-card reveal">
-        <span class="svc-no">۰۳</span>
-        <span class="svc-ic"><svg class="ic"><use href="#i-code"/></svg></span>
-        <h3>ساخت سایت</h3>
-      </li>
-      <li class="svc-card reveal">
-        <span class="svc-no">۰۴</span>
-        <span class="svc-ic"><svg class="ic"><use href="#i-ai"/></svg></span>
-        <h3>خرید اکانت‌های هوش مصنوعی</h3>
-      </li>
-      <li class="svc-card reveal">
-        <span class="svc-no">۰۵</span>
-        <span class="svc-ic"><svg class="ic"><use href="#i-layer"/></svg></span>
-        <h3>ویزاکارت و غیره</h3>
-      </li>
-    </ul>
+      <div class="svc-layout">
+        <ul class="rail reveal" id="svcRail" role="tablist" aria-label="خدمات">
+          <span class="rail-pill" id="railPill" aria-hidden="true"></span>
+          <li><button class="rail-btn is-active" type="button" role="tab" aria-selected="true" data-i="0"><span class="r-no">۰۱</span><span class="r-tx">کارت ویزیت NFC</span></button></li>
+          <li><button class="rail-btn" type="button" role="tab" aria-selected="false" data-i="1"><span class="r-no">۰۲</span><span class="r-tx">ساخت تبلیغات دیجیتال</span></button></li>
+          <li><button class="rail-btn" type="button" role="tab" aria-selected="false" data-i="2"><span class="r-no">۰۳</span><span class="r-tx">ساخت سایت</span></button></li>
+          <li><button class="rail-btn" type="button" role="tab" aria-selected="false" data-i="3"><span class="r-no">۰۴</span><span class="r-tx">خرید اکانت‌های هوش مصنوعی</span></button></li>
+          <li><button class="rail-btn" type="button" role="tab" aria-selected="false" data-i="4"><span class="r-no">۰۵</span><span class="r-tx">ویزاکارت و غیره</span></button></li>
+        </ul>
+
+        <div class="svc-panel glass reveal" id="svcPanel" role="tabpanel" aria-live="polite">
+          <div class="sp-cuts" aria-hidden="true">
+            <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+              <path d="M0 18 L90 34 L170 12 L300 44 M90 34 L130 100 M170 12 L214 78 L300 66" fill="none" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+          <span class="sp-no" id="spNo">۰۱ / ۰۵</span>
+          <span class="sp-ic" id="spIc"><svg class="ic"><use href="#i-nfc"/></svg></span>
+          <h3 id="spTitle">کارت ویزیت NFC</h3>
+          <span class="sp-line" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="section container" id="contact">
-    <div class="contact-panel glass reveal">
-      <div class="contact-copy">
-        <span class="kicker">ارتباط</span>
-        <h2>برای سفارش و همکاری</h2>
-        <p class="contact-note">برای سفارش و همکاری، از راه‌های بالا پیام دهید.</p>
-        <ul class="contact-meta">
-          <li><svg class="ic"><use href="#i-phone"/></svg><a href="tel:+989363141024" dir="ltr">۰۹۳۶ ۳۱۴ ۱۰۲۴</a></li>
-          <li><svg class="ic"><use href="#i-pin"/></svg>مجتمع خلیج فارس</li>
+  <!-- ============ CHAPTER 02 : contact ============ -->
+  <section class="chapter section" id="contact">
+    <div class="container">
+      <div class="ch-head reveal">
+        <div class="ch-title">
+          <span class="ch-label">فصل ۰۲ <i>/</i> ارتباط</span>
+          <h2>برای سفارش و همکاری</h2>
+        </div>
+        <span class="ch-count">۰۳ کانال</span>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-panel glass reveal">
+          <p class="contact-note">برای سفارش و همکاری، از راه‌های بالا پیام دهید.</p>
+          <ul class="contact-meta">
+            <li><svg class="ic"><use href="#i-phone"/></svg><a href="tel:+989363141024" dir="ltr">۰۹۳۶ ۳۱۴ ۱۰۲۴</a></li>
+            <li><svg class="ic"><use href="#i-pin"/></svg>مجتمع خلیج فارس</li>
+          </ul>
+          <div class="contact-actions">
+            <a class="btn btn-lg btn-ink" href="https://wa.me/989363141024" target="_blank" rel="noopener">
+              <svg class="ic ic-fill"><use href="#i-wa"/></svg>واتساپ
+            </a>
+            <a class="btn btn-lg btn-ghost" href="tel:+989363141024">
+              <svg class="ic"><use href="#i-phone"/></svg>تماس
+            </a>
+            <a class="btn btn-lg btn-ghost" href="https://t.me/sadravpbot" target="_blank" rel="noopener">
+              <svg class="ic ic-fill"><use href="#i-tg"/></svg>تخفیف
+            </a>
+          </div>
+        </div>
+
+        <ul class="social-list reveal">
+          <li>
+            <a class="social" href="https://instagram.com/apexint.shz" target="_blank" rel="noopener">
+              <span class="s-no">۰۱</span>
+              <svg class="ic"><use href="#i-ig"/></svg>
+              <span class="s-lb"><b>اینستاگرام</b><em dir="ltr">@apexint.shz</em></span>
+              <svg class="ic s-ar"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://t.me/apexintshz" target="_blank" rel="noopener">
+              <span class="s-no">۰۲</span>
+              <svg class="ic ic-fill"><use href="#i-tg"/></svg>
+              <span class="s-lb"><b>تلگرام</b><em dir="ltr">@apexintshz</em></span>
+              <svg class="ic s-ar"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://github.com/poyanshz/APEX-INT" target="_blank" rel="noopener">
+              <span class="s-no">۰۳</span>
+              <svg class="ic"><use href="#i-globe"/></svg>
+              <span class="s-lb"><b>وب‌سایت</b><em>APEX-INT</em></span>
+              <svg class="ic s-ar"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
         </ul>
       </div>
-      <div class="contact-actions">
-        <a class="btn btn-solid btn-lg" href="https://wa.me/989363141024" target="_blank" rel="noopener">
-          <svg class="ic ic-fill"><use href="#i-wa"/></svg>واتساپ
-        </a>
-        <a class="btn btn-glass btn-lg btn-discount" href="https://t.me/sadravpbot" target="_blank" rel="noopener">
-          <svg class="ic ic-fill"><use href="#i-tg"/></svg>تخفیف
-        </a>
-        <a class="btn btn-glass btn-lg" href="tel:+989363141024">
-          <svg class="ic"><use href="#i-phone"/></svg>تماس
-        </a>
-      </div>
-    </div>
-
-    <div class="socials reveal">
-      <a class="social" href="https://instagram.com/apexint.shz" target="_blank" rel="noopener">
-        <svg class="ic"><use href="#i-ig"/></svg>
-        <span class="social-lb"><b>اینستاگرام</b><em dir="ltr">@apexint.shz</em></span>
-        <svg class="ic social-ar"><use href="#i-arrow"/></svg>
-      </a>
-      <a class="social" href="https://t.me/apexintshz" target="_blank" rel="noopener">
-        <svg class="ic ic-fill"><use href="#i-tg"/></svg>
-        <span class="social-lb"><b>تلگرام</b><em dir="ltr">@apexintshz</em></span>
-        <svg class="ic social-ar"><use href="#i-arrow"/></svg>
-      </a>
-      <a class="social" href="https://github.com/poyanshz/APEX-INT" target="_blank" rel="noopener">
-        <svg class="ic"><use href="#i-globe"/></svg>
-        <span class="social-lb"><b>وب‌سایت</b><em>APEX-INT</em></span>
-        <svg class="ic social-ar"><use href="#i-arrow"/></svg>
-      </a>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <div class="container foot-inner">
-    <a class="brand" href="#home" aria-label="APEX INT.">
-      <span class="brand-logo brand-logo-sm"><img src="assets/logo.png" alt="APEX INT." width="1400" height="753"></span>
-      <span class="brand-name">APEX INT.</span>
-    </a>
-    <p class="foot-note">برای سفارش و همکاری، از راه‌های بالا پیام دهید.</p>
-    <p class="foot-copy">© APEX INT.</p>
+  <div class="container">
+    <div class="foot-top">
+      <a class="brand" href="#home" aria-label="APEX INT.">
+        <span class="brand-logo brand-logo-sm"><img src="assets/logo.png" alt="APEX INT." width="1400" height="753"></span>
+        <span class="brand-name">APEX INT.</span>
+      </a>
+      <a class="to-top" href="#home"><svg class="ic"><use href="#i-up"/></svg>بازگشت به بالا</a>
+    </div>
+    <div class="foot-mark" aria-hidden="true">APEX INT.</div>
+    <div class="foot-bot">
+      <p class="foot-note">برای سفارش و همکاری، از راه‌های بالا پیام دهید.</p>
+      <p class="foot-copy">© APEX INT.</p>
+    </div>
   </div>
 </footer>
 

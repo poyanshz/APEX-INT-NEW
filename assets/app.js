@@ -2,50 +2,197 @@
   const head = document.getElementById("siteHead");
   const burger = document.getElementById("burger");
   const nav = document.getElementById("nav");
+  const hero = document.getElementById("home");
+  const slabWrap = document.getElementById("slabWrap");
+  const slab = document.getElementById("slab");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const onScroll = () => {
-    head.classList.toggle("scrolled", window.scrollY > 8);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeInCubic = (t) => t * t * t;
+  const smoothstep = (a, b, x) => {
+    const t = clamp((x - a) / (b - a));
+    return t * t * (3 - 2 * t);
   };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
 
-  const setMenu = (open) => {
+  /* ---------- header / menu ---------- */
+  const closeMenu = () => {
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.innerHTML = '<svg class="ic"><use href="#i-menu"/></svg>';
+  };
+  burger.addEventListener("click", () => {
+    const open = !nav.classList.contains("open");
     nav.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", String(open));
     burger.innerHTML = `<svg class="ic"><use href="#i-${open ? "x" : "menu"}"/></svg>`;
-  };
-  burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  });
   nav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) setMenu(false);
+    if (e.target.closest("a")) closeMenu();
   });
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setMenu(false);
+    if (e.key === "Escape") closeMenu();
   });
 
-  // scroll reveal
+  /* ---------- hero shards : outward vectors ---------- */
+  const shards = [...document.querySelectorAll(".shard")];
+  shards.forEach((g, i) => {
+    const poly = g.querySelector("polygon");
+    const pts = poly
+      .getAttribute("points")
+      .trim()
+      .split(/\s+/)
+      .map((p) => p.split(",").map(Number));
+    const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+    const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+    let dx = cx - 50;
+    let dy = cy - 50;
+    const len = Math.hypot(dx, dy) || 1;
+    dx /= len;
+    dy /= len;
+    const mag = 0.55 + 0.45 * clamp(len / 34);
+    g.style.setProperty("--ox", (dx * mag).toFixed(3));
+    g.style.setProperty("--oy", (dy * mag).toFixed(3));
+    const rot = (i % 2 ? 1 : -1) * (9 + i * 2.4) + dx * 8;
+    g.style.setProperty("--rot", rot.toFixed(2));
+  });
+
+  /* ---------- owner of scroll ---------- */
+  let lastY = window.scrollY;
+  let raf = 0;
+
+  const update = () => {
+    raf = 0;
+    const vh = window.innerHeight;
+    const y = window.scrollY;
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - vh;
+    head.style.setProperty("--prog", maxScroll > 0 ? (y / maxScroll).toFixed(4) : "0");
+
+    if (!reduce) {
+      const total = hero.offsetHeight - vh;
+      const top = hero.getBoundingClientRect().top;
+      const p = clamp(-top / total);
+      const cleave = clamp((p - 0.04) / 0.78);
+      hero.style.setProperty("--cleave", cleave.toFixed(4));
+      shards.forEach((g, i) => {
+        const c = easeInCubic(clamp((cleave - 0.03 * i) / 0.64));
+        g.style.setProperty("--c", c.toFixed(4));
+      });
+      hero.style.setProperty("--textfade", clamp(cleave / 0.32).toFixed(4));
+      hero.style.setProperty("--after", smoothstep(0.34, 0.88, cleave).toFixed(4));
+      hero.classList.toggle("is-cleaving", cleave > 0.2);
+    }
+
+    const arrived = y > (hero.offsetHeight - vh) * 0.6;
+    if (arrived) {
+      head.classList.add("show");
+      if (!nav.classList.contains("open") && y > lastY + 4 && y > vh * 0.4) {
+        head.classList.add("hide");
+      } else if (y < lastY - 4) {
+        head.classList.remove("hide");
+      }
+    } else {
+      head.classList.remove("show");
+      head.classList.remove("hide");
+    }
+    lastY = y;
+  };
+  const requestUpdate = () => {
+    if (!raf) raf = requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  update();
+
+  /* ---------- pointer tilt + bg parallax ---------- */
+  if (!reduce && window.matchMedia("(hover: hover)").matches) {
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const rx = e.clientX / window.innerWidth - 0.5;
+        const ry = e.clientY / window.innerHeight - 0.5;
+        if (slab && y_ok(e)) {
+          slab.style.setProperty("--rx", (rx * 2).toFixed(3));
+          slab.style.setProperty("--ry", (ry * 2).toFixed(3));
+        }
+        const bg = document.querySelector(".bg-inner");
+        if (bg) bg.style.transform = `translate3d(${(rx * -14).toFixed(1)}px,${(ry * -12).toFixed(1)}px,0)`;
+      },
+      { passive: true }
+    );
+  }
+  function y_ok() {
+    return window.scrollY < hero.offsetHeight - window.innerHeight;
+  }
+
+  /* ---------- services rail ---------- */
+  const rail = document.getElementById("svcRail");
+  const pill = document.getElementById("railPill");
+  const panel = document.getElementById("svcPanel");
+  const btns = [...rail.querySelectorAll(".rail-btn")];
+  const titles = btns.map((b) => b.querySelector(".r-tx").textContent);
+  const icons = ["i-nfc", "i-ads", "i-code", "i-ai", "i-layer"];
+  const faNum = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const spNo = document.getElementById("spNo");
+  const spIc = document.getElementById("spIc");
+  const spTitle = document.getElementById("spTitle");
+
+  const movePill = () => {
+    const active = rail.querySelector(".rail-btn.is-active");
+    if (!active) return;
+    const li = active.parentElement;
+    pill.style.setProperty("--pill-y", li.offsetTop + "px");
+    pill.style.setProperty("--pill-h", li.offsetHeight + "px");
+  };
+
+  let swapTimer = 0;
+  const select = (i, focus = false) => {
+    btns.forEach((b, j) => {
+      const on = i === j;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    if (focus) btns[i].focus();
+    movePill();
+    panel.classList.add("swap");
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(() => {
+      spTitle.textContent = titles[i];
+      spNo.textContent = faNum(i + 1) + " / " + faNum(titles.length);
+      spIc.innerHTML = `<svg class="ic"><use href="#${icons[i]}"/></svg>`;
+      requestAnimationFrame(() => panel.classList.remove("swap"));
+    }, 160);
+  };
+
+  btns.forEach((b, i) => {
+    b.addEventListener("click", () => select(i));
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const next = (i + (e.key === "ArrowDown" ? 1 : -1) + btns.length) % btns.length;
+      select(next, true);
+    });
+  });
+  movePill();
+  window.addEventListener("resize", movePill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+
+  /* ---------- scroll reveal ---------- */
   const items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add("in");
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("in");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    );
     items.forEach((el) => io.observe(el));
   } else {
     items.forEach((el) => el.classList.add("in"));
-  }
-
-  // background parallax
-  const bg = document.querySelector(".bg-inner");
-  if (bg && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.addEventListener("pointermove", (e) => {
-      const x = e.clientX / window.innerWidth - 0.5;
-      const y = e.clientY / window.innerHeight - 0.5;
-      bg.style.setProperty("--px", x.toFixed(3));
-      bg.style.setProperty("--py", y.toFixed(3));
-    }, { passive: true });
   }
 })();
