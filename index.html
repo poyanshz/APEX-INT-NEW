@@ -20,6 +20,11 @@
 <meta name="twitter:image" content="assets/og.jpg">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="APEX INT.">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
@@ -384,6 +389,12 @@
       <div class="contact-grid">
         <div class="contact-panel glass reveal">
           <p class="contact-note">برای سفارش و همکاری، از راه‌های بالا پیام دهید.</p>
+          <div class="install-strip" id="installStrip" hidden>
+            <svg class="ic"><use href="#i-app"/></svg>
+            <p>سایت APEX INT. را مثل اپلیکیشن نصب کن — آفلاین هم کار می‌کند.</p>
+            <button type="button" hidden>نصب اپلیکیشن</button>
+            <span class="inst-hint" hidden>در iOS: اشتراک‌گذاری ← Add to Home Screen</span>
+          </div>
           <ul class="contact-meta">
             <li><svg class="ic"><use href="#i-phone"/></svg><a href="tel:+989363141024" dir="ltr">۰۹۳۶ ۳۱۴ ۱۰۲۴</a></li>
             <li><svg class="ic"><use href="#i-pin"/></svg><a href="https://www.google.com/maps/search/?api=1&query=Persian+Gulf+Complex+Shiraz" target="_blank" rel="noopener">شیراز، مجتمع خلیج فارس، برج تجاری ۲</a></li>
