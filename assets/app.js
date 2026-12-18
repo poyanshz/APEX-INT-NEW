@@ -212,6 +212,31 @@
     items.forEach((el) => el.classList.add("in"));
   }
 
+  /* ---------- PWA install ---------- */
+  const strip = document.getElementById("installStrip");
+  if (strip) {
+    const instBtn = strip.querySelector("button");
+    const instHint = strip.querySelector(".inst-hint");
+    let deferredPrompt = null;
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+      strip.hidden = false;
+      instHint.hidden = false;
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      strip.hidden = false;
+      instBtn.hidden = false;
+    });
+    instBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      strip.hidden = true;
+    });
+  }
+
   /* ---------- service worker (PWA) ---------- */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
