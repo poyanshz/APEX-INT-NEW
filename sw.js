@@ -1,4 +1,4 @@
-const CACHE = "apexint-v1";
+const CACHE = "apexint-v2";
 const ASSETS = [
   "./",
   "index.html",
@@ -19,7 +19,10 @@ const ASSETS = [
   "assets/work-visa.webp",
   "assets/work-web.webp",
   "assets/work-tap.webp",
-  "assets/work-deal.webp"
+  "assets/work-deal.webp",
+  "assets/work-paris.webp",
+  "assets/work-brainwash.webp",
+  "assets/work-sevin.webp"
 ];
 
 self.addEventListener("install", (e) => {
