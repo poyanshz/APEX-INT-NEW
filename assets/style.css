@@ -231,6 +231,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .work-card > img{aspect-ratio:16/10}
 }
 
+/* ---------- faq ---------- */
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.faq-item{border-radius:18px 5px 18px 5px;padding:0}
+.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:18px 22px;cursor:pointer;list-style:none;user-select:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-q{font-size:15px;font-weight:700;color:#fafafa;line-height:1.8}
+.faq-ic{width:16px;height:16px;color:#a3a3a3;transition:transform .3s var(--ease-out);transform:rotate(45deg)}
+.faq-item[open] .faq-ic{transform:rotate(135deg)}
+.faq-item[open] .faq-q{color:#fff}
+.faq-a{margin:0;padding:0 22px 20px;font-size:13.5px;line-height:2.1;color:#b5b5b5}
+@media (hover:hover){
+  .faq-item summary:hover .faq-q{color:#fff}
+  .faq-item summary:hover .faq-ic{color:#fff}
+}
+
 /* ---------- install strip ---------- */
 .install-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:12px 14px;
   border:1px solid var(--line);border-radius:14px 4px 14px 4px;background:rgba(255,255,255,.04)}
