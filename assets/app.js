@@ -131,11 +131,26 @@
   const panel = document.getElementById("svcPanel");
   const btns = [...rail.querySelectorAll(".rail-btn")];
   const titles = btns.map((b) => b.querySelector(".r-tx").textContent);
-  const icons = ["i-nfc", "i-ads", "i-code", "i-ai", "i-layer"];
+  const icons = ["i-nfc", "i-ads", "i-code", "i-ai", "i-card", "i-layer", "i-qr", "i-cart", "i-app", "i-bot", "i-cut", "i-game"];
+  const descs = [
+    "اطلاعات تماس و شبکه‌های اجتماعی‌ات با یک لمس روی هر گوشی باز می‌شود؛ بدون اپ اضافه.",
+    "طراحی پست، استوری و کمپین تبلیغاتی که دیده شود و مشتری بیاورد.",
+    "سایت سریع و موبایل‌فرندلی برای معرفی کسب‌وکارت.",
+    "اکانت ChatGPT و سرویس‌های هوش مصنوعی، فعال و تضمینی.",
+    "ویزا کارت معتبر برای پرداخت‌های بین‌المللی و اشتراک سرویس‌های خارجی.",
+    "صفحه فرود سبک و کم‌حجم که بازدیدکننده را به مشتری تبدیل می‌کند.",
+    "کیوآرکد با طرح برند تو، قابل چاپ روی هر رسانه‌ای.",
+    "فروشگاه آنلاین با سبد خرید، درگاه پرداخت و پنل مدیریت ساده.",
+    "اپ اندروید و iOS با طراحی اختصاصی برای برند تو.",
+    "چت‌بات و دستیار هوشمند که ۲۴ ساعته به مشتری‌هایت جواب می‌دهد.",
+    "اکانت و اشتراک CapCut Pro برای ادیت ویدیو بدون محدودیت.",
+    "اکانت و شارژ GTA و دیگر بازی‌های محبوب، سریع و مطمئن."
+  ];
   const faNum = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
   const spNo = document.getElementById("spNo");
   const spIc = document.getElementById("spIc");
   const spTitle = document.getElementById("spTitle");
+  const spDesc = document.getElementById("spDesc");
 
   const movePill = () => {
     const active = rail.querySelector(".rail-btn.is-active");
@@ -160,6 +175,7 @@
       spTitle.textContent = titles[i];
       spNo.textContent = faNum(i + 1) + " / " + faNum(titles.length);
       spIc.innerHTML = `<svg class="ic"><use href="#${icons[i]}"/></svg>`;
+      spDesc.textContent = descs[i] || "";
       requestAnimationFrame(() => panel.classList.remove("swap"));
     }, 160);
   };
