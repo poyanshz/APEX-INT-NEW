@@ -1,4 +1,4 @@
-const CACHE = "apexint-v2";
+const CACHE = "apexint-v3";
 const ASSETS = [
   "./",
   "index.html",
