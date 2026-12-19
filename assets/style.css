@@ -234,13 +234,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 }
 
 /* ---------- ambient music button ---------- */
-.music-btn{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:70;width:46px;height:46px;
+.float-btn{position:fixed;inset-inline-start:calc(18px + env(safe-area-inset-left,0px));z-index:70;width:46px;height:46px;
   border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;
   border:1px solid var(--line-2);background:rgba(10,10,10,.72);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 14px 34px -18px #000;transition:transform .25s var(--ease-out)}
-.music-btn:hover{transform:translateY(-2px)}
-.music-btn .ic{width:20px;height:20px}
+.float-btn:hover{transform:translateY(-2px)}
+.float-btn .ic{width:20px;height:20px}
+.tg-btn{inset-block-end:calc(74px + env(safe-area-inset-bottom,0px))}
+.music-btn{inset-block-end:calc(18px + env(safe-area-inset-bottom,0px))}
 .music-btn.is-playing{border-color:#fff}
 @media (prefers-reduced-motion:no-preference){
   .music-btn.is-playing .ic{animation:musicPulse 2.4s ease-in-out infinite}
